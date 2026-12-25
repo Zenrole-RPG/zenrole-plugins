@@ -57,10 +57,15 @@ story=Adventures/example
 ruleset check "$base"
 ruleset check-options "$base"
 ruleset preview "$base" > tmp/views.json
+ruleset cases "$base" --compose '{}' Modules/example/module.yaml
 ruleset check "$base" --compose '{}' Modules/example/module.yaml
 adventure check "$story"
 ruleset read "$base" "$story"
 ```
+
+Only activate executable modules you trust. They share the game’s private state.
+List module files in player order. A replacement cuts earlier implementations
+of the same function. Check the result again after reordering.
 
 A successful check confirms the tested examples and format. Compare results against
 the book, including what must stay hidden. A preview contains data for inspection.

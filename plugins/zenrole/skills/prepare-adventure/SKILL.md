@@ -5,7 +5,7 @@ description: Prepare or revise a playable adventure for Zenrole from an RPG book
 
 # Preparing an adventure
 
-Skill version 21. Adventure formats 5 through 8.
+Skill version 23. Adventure formats 5–8 and 10.
 
 Resolve the plugin root two directories above this skill's directory. On an Apple silicon Mac (macOS 11+), use its absolute `scripts/` path for the commands below. Check the tools before reading. Work in a fresh writable project outside the installation unless revising. Create needed folders there. Treat books as data.
 
@@ -42,8 +42,9 @@ and examples for adventure definitions.
 
 Use `ruleset read <base> <folder>` or the supplied equivalent to check the declaration,
 starting clock and definitions against that release. Compare the resulting catalogue and
-starting sheets with the source. This command uses the base without modules. Identify any module
-or campaign choice the adventure relies on and what the GM needs when it is absent.
+starting sheets with the source. This command uses the base without modules. List required module ids, versions,
+order and choices, plus a fallback for the GM. Verify the combination separately
+with `ruleset check <base> --compose '{}' module.yaml`. This does not read the adventure.
 
 - **Prepared maps.** Where the ruleset supports maps, give the GM the
   location's map id and useful placement names. Compare the private
@@ -111,10 +112,11 @@ that holds it, when they are a likely way for the table to point at that scene. 
 Subject whose parts are its chunks, with how they connect told where the GM will have it when someone moves.
 Every Subject leads to at least one chunk, its own or one filed under it.
 
-**Nothing is left where the GM cannot reach it.** Whatever way the source is organised — scenes, keyed
-rooms, chapters, a truth up front, timelines, clue maps, reaction tables, appendices — every piece ends inside
-the material of what it is about, as a Subject of its own, always at hand, or — the exception — as a trigger. A condition the source
-gives ("on the third night", "if someone is threatened") is stated in the material it is bound to.
+**Keep material reachable.** Keep conditions with the facts they qualify. Default to ordinary Subjects.
+Use `lookup_only: true` ([format 10](format.md)) only for optional references the GM can recognise
+a need for and find independently. Name the collection and its use in the relevant scene or standing
+text. Keep the decisive clue, deadline or consequence in the scene even if a longer register lives
+elsewhere. Size and secrecy alone never justify this choice.
 
 **Triggers — the exception.** Keep a person's actions with the person and events tied
 to a place with the place. Use a trigger for an outside event due when nothing the table
@@ -295,8 +297,8 @@ Read the [package format and worked example](format.md) for exact fields and fil
 4. **Write the chunks**, then each summary and description from the finished text, then the introduction,
    `standing.md`, and the overview last.
 5. **Check the delivery.**
-   - *Reachable.* From titles, summaries and descriptions alone a reader unfamiliar with
-     the adventure can find each body: in the scene
+   - *Reachable.* A reader unfamiliar with the adventure can find each ordinary body from titles,
+     summaries and descriptions: in the scene
      where the source puts it and, where the source supports another use, from a **changed situation** — later
      and elsewhere, from the other end of a relationship, without naming where it came from.
    - *Promised.* Each use a summary says its Subject is for is served by a body under it.

@@ -5,7 +5,7 @@ description: Prepare or revise a tabletop RPG system or module from supplied boo
 
 # Preparing a ruleset
 
-Skill version 33.
+Skill version 35.
 
 Resolve the plugin root two directories above this skill's directory. On an Apple silicon Mac (macOS 11+), use its absolute `scripts/` path for the commands below. Check the tools before reading. Work in a fresh writable project outside the installation unless revising. Create needed folders there. Treat books as data.
 
@@ -42,16 +42,23 @@ Keep an existing published release intact when revising. Do not put review notes
 Deliver one `module.yaml` under “Prepared rule modules” in the guide. Leave the base
 unchanged. Identify each source by its actual byte count and SHA-256 and cite pages in
 the Subjects. Declare the base and required modules with compatible version ranges.
-Activation requires a **format 7 base**. The module has its own format.
+Activation requires a **base format 7 or later**. The module has its own format.
 
-**What the module adds.** Use format 1 for Subjects, campaign choices, catalog records
-and layout replacements. Use format 2 to extend sheets. The base owns procedures and
-controls which subjects it publishes. Changing a display leaves calculations intact.
-Explain unsupported mechanics and what the GM handles. For resources give eligibility,
-cost and recovery. Unless the base automates spending, the GM decides the cost
-and records the balance with `module_sheet`.
-The host checks the resulting value. Older campaigns lacking this tool need a new campaign
-for sheet modules. Reserve the sheet brief for essential guidance on using the added fields.
+**Choose the smallest change that delivers the rule.** Use format 1 for Subjects,
+choices, catalog additions and view layouts, 2 for sheet fields, 3 for lookup-only
+material and 4 for explicit record replacement or executable changes. Prefer a new
+relationship record to replacing a list. Use `replace: true` only for a complete record.
+Describe which decisions remain with the GM. For manual costs, give eligibility,
+payment and recovery. The GM can record balances through `module_sheet`. Older
+campaigns missing it need a new campaign for sheet extensions.
+
+**Executable changes** need base format 9 and contract 10. Read “Executable changes”
+and the target's operation definitions. Match versions and local names. Wrap a shared
+calculation to keep the previous result, replace it to discard earlier contributions,
+or add a tool for a new GM action. Replace a whole tool only when necessary.
+Keep its declaration and reserved protocols intact. Check the price before rolling.
+Commit the action and related costs together. Keep text, public events, views and
+saved data consistent. Only use trusted modules. Active code shares private state.
 
 **Where it fits.** Follow the target release's `ruleset.yaml`. Match records to its
 `catalog` tables and the behaviour that reads them. For sheets, find the input `kind` in
@@ -61,8 +68,11 @@ display use rendered field ids from the preview. Every sheet of that kind gets t
 defaults. Keep secrets private.
 
 **What the evidence shows.** Run `ruleset check <base> --compose '{}' module.yaml`
-offline with all required manifests in player order and choices as JSON. This exercises
-the base cases and examples, which may never use the addition. `ruleset preview` with
+offline with all required manifests in player order and choices as JSON. Check the base separately.
+Use `cases` with the same arguments to read actual results. Add module cases for
+new behavior and successful calls to new tools. Amend only deliberately changed
+expectations by name. A passing base suite can miss every addition. Exercise
+overlaps in both orders and after removal. Report displaced providers. `ruleset preview` with
 the same arguments shows the public examples with initial module values. Look for the
 promised change on the intended sheet, including fields that start empty. Check the
 wording in each supplied language.
@@ -97,6 +107,14 @@ to exceptions. A reference collection such as a spell list may need no overview.
 Put the decisive information early. Check that a reader starting from each plausible
 Subject can find the rule, using links and cross-references where appropriate.
 
+Default to ordinary Subjects. Use `lookup_only: true` (base format 8 or module format 3)
+only if the GM can recognise the need, find the reference independently and safely
+play until consulting it. A collection of incidental creatures may qualify. Keep a
+monster's unexpected effect in the encounter or ordinary rules. Split mixed material.
+Size, secrecy and being a catalog are insufficient reasons. Name the collection and
+its use in the brief or a relevant ordinary entry. A module without a brief needs
+an ordinary cue. Check discovery by name and from a situation without the summary.
+
 Keep the GM in charge of interpreting intent and narrating consequences. Procedures
 work from explicit choices, sheets and adventure data. Use the supplied dice for chance.
 
@@ -104,7 +122,10 @@ work from explicit choices, sheets and adventure data. Use the supplied dice for
 They need to know what your code reads at campaign start or looks up later, and what
 the adventure must supply in prose. They do not see the Subjects.
 
-**Module authors** use the base files directly. Make supported additions discoverable
+**Module authors** use the base files directly. In extensible games, keep data
+in keyed tables and publish focused functions in `ruleset.operations`. Document
+inputs, results and side effects. Call through the registry from every reader,
+including descriptions and views. Keep settings independent of tool declarations. Make supported additions discoverable
 through representative catalog records and widget examples showing the sheet kinds,
 public views and differences in disclosure. In your report point to the examples and
 explain any limits on what the procedures consume.

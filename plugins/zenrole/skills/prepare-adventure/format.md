@@ -14,7 +14,7 @@ inscription, a riddle, a pun. The table may play in any language: the GM is told
   standing.md
   presentation/    public facts and localized texts, outside the game package
   subjects/        Subjects — may be grouped in subfolders for whoever browses
-  definitions/     formats 7 and 8: the files the ruleset reads, and nothing else — under the name the manifest gives
+  definitions/     formats 7, 8 and 10: the files the ruleset reads, and nothing else — under the name the manifest gives
   triggers/        triggers, one file each; often empty
   doubts.md
 ```
@@ -76,12 +76,24 @@ clock:
       note: The ferry is due to leave.
 ```
 
+Use **format 10** for adventures with lookup-only Subjects. Keep the introduction, overview
+and standing text. Preserve any ruleset declaration, definitions and clock as above.
+Definitions and a clock each require a ruleset. Earlier formats ignore the new header key.
+
+Set `lookup_only: true` in a Subject header to reserve all its chunks for the GM's
+explicit directory, search and reading tools. Leave it out for ordinary material.
+Its chunks cannot use `filed_under` or `travels_with`. Links remain available.
+For example, a port scene can name the registry and say which vessel is missing.
+The full register can be lookup-only. Check that the GM could find it by name
+and from the situation without seeing its summary.
+
 **A Subject** is a Markdown file under `subjects/` with a YAML header, followed by its chunks.
 
 | Header field | Read by | What it is |
 | --- | --- | --- |
 | `id`, `title` | reference lookup and saved campaigns | A person's name is their title. |
 | `summary` | reference lookup | Required. |
+| `lookup_only` | reference lookup | Optional boolean in format 10. Defaults to false. |
 | `other_names`, `descriptors` | reference lookup | The source's names and phrases for it. |
 | `place`, `links` | the GM, when browsing | Optional: where it is, in words; identifiers of what it involves. |
 
