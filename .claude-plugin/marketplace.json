@@ -8,13 +8,13 @@
   },
   "plugins": [
     {
-      "name": "authoring",
-      "version": "0.1.5",
+      "name": "zenrole",
+      "version": "0.1.6",
       "author": {
         "name": "Zenrole"
       },
       "description": "Prepare, validate and revise private tabletop systems, modules and adventures for Zenrole.",
-      "source": "./plugins/authoring"
+      "source": "./plugins/zenrole"
     }
   ]
 }

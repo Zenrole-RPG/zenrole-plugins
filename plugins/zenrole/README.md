@@ -7,12 +7,17 @@ before running it. If macOS blocks it, ask the distributor for a signed build.
 
 ## Desktop preview
 
-Install **authoring** from the **zenrole-tools** marketplace. In Claude Desktop, open
+Install **Zenrole** from the **zenrole-tools** marketplace. In Claude Desktop, open
 Plugins → Add → Add marketplace → Add from a repository. Paste the marketplace
 URL from the import page and sync. Open the Code tab and choose Local.
 In ChatGPT Desktop, use local Codex. If you installed with Codex CLI on this Mac,
-restart the app and check Plugins for authoring. If your app cannot run the
+restart the app and check Plugins for Zenrole. If your app cannot run the
 included tools, use Claude Code CLI or Codex CLI. Never disable macOS protections.
+
+If you installed the previous Authoring plugin, refresh the zenrole-tools
+marketplace, install Zenrole and remove Authoring. Open a new local session.
+In Claude Code, type `/zenrole:` to find `/zenrole:prepare-ruleset`,
+`/zenrole:prepare-adventure` and `/zenrole:audit-ruleset`.
 
 ## Prepare a book
 
