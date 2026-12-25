@@ -1,6 +1,6 @@
 # Zenrole authoring plugin
 
-This build targets Apple silicon Macs running macOS 11 or later. The reader respects PDF copy restrictions. Use a trusted build and verify its origin
+This build targets Apple silicon Macs running macOS 11 or later. Visual inspection also requires current WebKit support for container queries, :has(), dynamic viewport units and color mixing. The reader respects PDF copy restrictions. Use a trusted build and verify its origin
 before running it. If macOS blocks it, ask the distributor for a signed build.
 
 ## Desktop preview
@@ -82,3 +82,31 @@ adventure inspect adventure.zenrole
 
 An adventure also needs a successful `ruleset read` against the exact base it declares.
 For a module deliver only module.yaml after testing its composition with the base.
+
+## Visual review
+
+On an Apple silicon Mac, use the plugin's scripts directory. Run in a writable
+project with a tmp folder. Keep the images out of the delivery.
+
+```sh
+ruleset practice "$base" > tmp/opening.json
+ruleset preview "$base" > tmp/examples.json
+render-panel tmp/opening.json
+render-panel tmp/opening.json 1 390 800 tmp/phone.png
+render-panel tmp/opening.json 1 860 800 tmp/wide.png
+```
+
+List either JSON file to find the number of a specific sheet, inventory or map.
+Use that number in place of 1. Both ruleset commands also accept
+`--compose '{}' module.yaml` after the base for a module. A base without a
+practice scene can still have examples. Use a fresh filename for each PNG.
+Width and height are 320–1600 CSS pixels. For long sheets append a vertical
+offset in pixels after the filename, up to the reported maxOffset.
+
+Open the PNG with the assistant's image reader. Inspect a small representative
+selection for readability, grouping, clipping and unintended disclosure. Report
+the case, view and sizes actually seen. If the platform, permissions or image
+reader prevent inspection, report visual review as unavailable. A successful
+command alone does not establish quality. These are static English panel views,
+without campaign controls, live actions, artwork from the account, sound or motion.
+Image analysis may send the captured content to your assistant provider.
