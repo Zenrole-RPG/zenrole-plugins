@@ -5,7 +5,7 @@ description: Independently review a prepared RPG ruleset or module against the b
 
 # Audit a ruleset
 
-Skill version 8.
+Skill version 9.
 
 For a system, check whether a playable sandbox is provided, the public openings agree with
 the initial sheets, the player can act immediately, and every supported battle mode works.
@@ -35,12 +35,20 @@ Use the sibling prepare-ruleset skill for the current package contract and its
 record the candidate identity. Run the applicable checks yourself. For a module compare the
 same base and choices with and without it, including the requested dependency order.
 Read executable changes before loading trusted combinations. They can see private state.
-Compare `check`, `cases` and `preview` with identical `--compose` arguments.
+Compare `check`, `check-options`, `cases` and `preview` with identical `--compose` arguments.
 Inspect replaced records, wrappers and named expectation changes. Try both orders
 for overlapping changes, then disable one. Confirm a replaced implementation really
 stops contributing and unrelated changes still work. Check the same value in
 actions, descriptions, visible sheets and events. Verify a failed action leaves
 no partial payment. Distinguish proven execution from a GM instruction.
+
+Import proves no authored outcome. Compare each important rule left manual with
+the calculations and catalog records available in this version. Identify what needs
+GM judgment, what the base cannot express and what the module could implement.
+A declared omission can still leave the GM with a misleading number. Check the
+source, early reply, saved state and next view after rebuilding a sheet with spent
+resources. Check a condition that changes the result when two contributions combine.
+Distinguish a changed explanation from a wrong total or missing choice.
 
 For an independent example, if a module charges by distance, choose a distance
 just beyond a price threshold and a balance sufficient only for the lower price.

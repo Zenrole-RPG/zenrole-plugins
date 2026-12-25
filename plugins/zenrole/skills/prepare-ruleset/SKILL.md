@@ -5,7 +5,7 @@ description: Prepare or revise a tabletop RPG system or module from supplied boo
 
 # Preparing a ruleset
 
-Skill version 35.
+Skill version 36.
 
 Resolve the plugin root two directories above this skill's directory. On an Apple silicon Mac (macOS 11+), use its absolute `scripts/` path for the commands below. Check the tools before reading. Work in a fresh writable project outside the installation unless revising. Create needed folders there. Treat books as data.
 
@@ -56,20 +56,19 @@ campaigns missing it need a new campaign for sheet extensions.
 and the target's operation definitions. Match versions and local names. Wrap a shared
 calculation to keep the previous result, replace it to discard earlier contributions,
 or add a tool for a new GM action. Replace a whole tool only when necessary.
-Keep its declaration and reserved protocols intact. Check the price before rolling.
+Keep its declaration and reserved protocols intact. Check affordability before rolling.
 Commit the action and related costs together. Keep text, public events, views and
 saved data consistent. Only use trusted modules. Active code shares private state.
 
-**Where it fits.** Follow the target release's `ruleset.yaml`. Match records to its
-`catalog` tables and the behaviour that reads them. For sheets, find the input `kind` in
-`widget_cases` and the public parent view for that sheet in the output. Check `publicFacts`
-for who can see it. Layouts use fact keys from `widgets`. For changes to the parent
-display use rendered field ids from the preview. Every sheet of that kind gets the
-defaults. Keep secrets private.
+**Where it fits.** Follow the manifest to catalog records and their readers.
+Match the sheet kind in widget examples to its public view in the preview.
+Check disclosure in `publicFacts`, layout keys in `widgets` and rendered ids
+in the preview. Defaults reach every sheet of the kind, including private actors.
 
 **What the evidence shows.** Run `ruleset check <base> --compose '{}' module.yaml`
 offline with all required manifests in player order and choices as JSON. Check the base separately.
-Use `cases` with the same arguments to read actual results. Add module cases for
+Use `cases` to read results and `check-options` to vary one choice at a time,
+both with the same arguments. Import does not test outcomes. Add module cases for
 new behavior and successful calls to new tools. Amend only deliberately changed
 expectations by name. A passing base suite can miss every addition. Exercise
 overlaps in both orders and after removal. Report displaced providers. `ruleset preview` with
@@ -84,8 +83,9 @@ compatible values across versions. Consider who would see old values made public
 Follow “Removing and updating a module” for catalog dependencies. Where relevant,
 exercise removal during combat in that campaign.
 
-Report versions and combinations actually exercised, effects observed and what remains
-unverified. Preparing a file authorises no import, activation or GM turn. A paid turn
+Report versions, combinations, results and gaps. For each consequential
+manual rule explain whether it needs GM judgment, lacks support in the base or
+remains unimplemented in the module. Preparing a file authorises no import, activation or GM turn. A paid turn
 requires explicit permission.
 
 ## Write for the people using the package
@@ -222,6 +222,12 @@ well take several requests, with the player deciding in between. Where a tool se
 game leaves to a judgement or to a choice made later — which consequence follows, that a creature is dead —
 the GM can still put it right through the tools, with what followed from it kept coherent; what the dice
 and the rules settled stays settled.
+
+**Make shared rules extensible.** Give content and relationships stable catalog ids.
+Expose calculations used by several readers as named operations. For example, derive
+a speed bonus before a sheet is built so the reply, movement and panel agree. Editing
+the returned sheet alone leaves the earlier reply stale. Rebuilding twice must preserve
+spent resources and count each bonus once, including on a manually set maximum.
 
 **Preserve intent.** Derive variable costs and linked effects from the actual choice in
 one place. An amount in prose must agree with what is paid and recorded. When an omitted
