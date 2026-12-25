@@ -1,0 +1,8 @@
+The Low Bell
+Tamsin must guide the last ferry past a shoal in fog.
+The east bell sounds twice.
+Channel   Depth
+West      12 feet
+East       3 feet
+The ferry draws six feet. A lead line hangs from the rail.
+The east marker has drifted.

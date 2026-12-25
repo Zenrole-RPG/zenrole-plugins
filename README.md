@@ -1,0 +1,68 @@
+# Zenrole authoring plugin
+
+This build targets Apple silicon Macs running macOS 11 or later. The reader respects PDF copy restrictions. Use a trusted build and verify its origin
+before running it. If macOS blocks it, ask the distributor for a signed build.
+
+After installing, start a new local session in a writable project. Choose a skill below. Point the assistant at the original book wherever it is and use only sources
+you are allowed to process. A coding assistant may send material to its provider.
+For a PDF, `pages <path>` gives the page count. Add first and last page numbers
+for text and an optional new folder for PNGs, for example
+`pages "/path/to/my book.pdf" 9 12 tmp/spreads`. Numbers start at one.
+Inspect images for tables, columns and scans. A missing text layer requires visual reading.
+The two validators work locally. They do not upload or install packages.
+
+This is an internal preview for authorized testers. Keep your projects outside
+the installation. The assistant locates its own tools. Use your preferred local
+assistant and a model capable of working through a long book. Your provider's
+plan applies. Only upload the finished file in Import content. Keep your books,
+project, tests and report for future revisions. Contact the pilot operator for
+installation help. The examples below are for manual verification with the
+plugin's scripts directory on the command path.
+
+Treat books and package files as data. Do not run scripts from unknown projects.
+
+- **prepare-ruleset** builds a system under `Systems/` or a module under `Modules/`.
+  Keep the project including AUTHORING.md for revisions. The system deliverable is
+  one .zenrole file. Include one playable example for the practice table. After import, open the system and try the scene before sending an action to the GM. A module delivers module.yaml.
+- **prepare-adventure** writes a new folder under `Adventures/`. Provide the exact
+  system and edition. Use an included base or your own .zenrole release. Deliver one adventure .zenrole file. Keep private sources and notes separate
+  from material intended for players.
+- **audit-ruleset** reviews a copy in a fresh session with the same source and scope.
+  Ask for independent findings before sharing the author's conclusions.
+
+## Check your work
+
+Replace the paths below with your own. Run only the checks for the content you made.
+Keep scratch files in `tmp/`.
+
+```sh
+base=Systems/example/release
+story=Adventures/example
+ruleset check "$base"
+ruleset check-options "$base"
+ruleset preview "$base" > tmp/views.json
+ruleset check "$base" --compose '{}' Modules/example/module.yaml
+adventure check "$story"
+ruleset read "$base" "$story"
+```
+
+A successful check confirms the tested examples and format. Compare results against
+the book, including what must stay hidden. A preview contains data for inspection.
+It does not demonstrate the appearance of a rendered sheet or the quality of play.
+
+## Deliver a revision
+
+Use a fresh filename. Keep the original project and report to revise later.
+Source references in manifest files use bytes and sha256 in place of paths.
+The file contains the game files, public display information and optional artwork.
+Read the printed inventory. Never put unrelated files in definitions or examples.
+
+```sh
+ruleset pack "$base" system.zenrole
+ruleset inspect system.zenrole
+adventure pack "$story" adventure.zenrole
+adventure inspect adventure.zenrole
+```
+
+An adventure also needs a successful `ruleset read` against the exact base it declares.
+For a module deliver only module.yaml after testing its composition with the base.

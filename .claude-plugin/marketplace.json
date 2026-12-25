@@ -1,0 +1,20 @@
+{
+  "name": "zenrole-tools",
+  "owner": {
+    "name": "Zenrole"
+  },
+  "metadata": {
+    "description": "Prepare, validate and revise private tabletop systems, modules and adventures for Zenrole."
+  },
+  "plugins": [
+    {
+      "name": "authoring",
+      "version": "0.1.4",
+      "author": {
+        "name": "Zenrole"
+      },
+      "description": "Prepare, validate and revise private tabletop systems, modules and adventures for Zenrole.",
+      "source": "./plugins/authoring"
+    }
+  ]
+}
