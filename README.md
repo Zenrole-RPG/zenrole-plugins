@@ -3,6 +3,17 @@
 This build targets Apple silicon Macs running macOS 11 or later. The reader respects PDF copy restrictions. Use a trusted build and verify its origin
 before running it. If macOS blocks it, ask the distributor for a signed build.
 
+## Desktop preview
+
+Install **authoring** from the **zenrole-tools** marketplace. In Claude Desktop, open
+Plugins → Add → Add marketplace → Add from a repository. Paste the marketplace
+URL from the import page and sync. Open the Code tab and choose Local.
+In ChatGPT Desktop, use local Codex. If you installed with Codex CLI on this Mac,
+restart the app and check Plugins for authoring. If your app cannot run the
+included tools, use Claude Code CLI or Codex CLI. Never disable macOS protections.
+
+## Prepare a book
+
 After installing, start a new local session in a writable project. Choose a skill below. Point the assistant at the original book wherever it is and use only sources
 you are allowed to process. A coding assistant may send material to its provider.
 For a PDF, `pages <path>` gives the page count. Add first and last page numbers

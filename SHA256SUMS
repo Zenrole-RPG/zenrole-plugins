@@ -1,11 +1,11 @@
-8380df1e29096f28c5a15a091b32bd041a4d9c797445727845e53a2e48b72f10  ./.claude-plugin/marketplace.json
-1c3e87050595cf07a26da3157496c013d9309e2f730e9fde1449761e7c4e6fdd  ./README.md
-ebf49caf8d8aee73ab68212c27c1a384480e41650adfc953feaeeb962039d8f7  ./plugins/authoring/.claude-plugin/plugin.json
-338cc54401d2f30db0f9f652a537c0acf7fda6bc0e2df304587770c559ae49cc  ./plugins/authoring/README.md
+5515b95a2ff2d133d08da14be17a41b5736d227d928ae39964365d468ac56c5d  ./.claude-plugin/marketplace.json
+5040eedcccbfaacacdccb4edebbfacb7ba659c1b287881f853ea6036eec0b860  ./README.md
+c957b0017af94bbdf2d1cf60066d4dc0ec5f58113be7e257e1bb207540578916  ./plugins/authoring/.claude-plugin/plugin.json
+941f9f0ea7f032b0564080a0096676079dc1dfecf6fe1d4da356a9537fc8f491  ./plugins/authoring/README.md
 17539ce1b6d703af3333a573492c5a81189f47554bf550a6114e1bf5aedd2f56  ./plugins/authoring/bases/gumshoe-one-2-one.zenrole
 5f145e2fea387bfe41682e6f397e71a48094cd43535043676abf5adad21c4a82  ./plugins/authoring/bases/srd52-fifth-edition.zenrole
 f2c14c2687423ed7c4925ece49cc19e0eedbe87614219e0254f789ddbfbf40be  ./plugins/authoring/icon.svg
-ed735d2e31e04c93c9ebdafeee5f833b67eb640dd451460cf84876510a66db19  ./plugins/authoring/plugin.json
+2e238789cd4fee623d050482c8ff7d1e782432a5a30fa95fedb0b00aad620f1a  ./plugins/authoring/plugin.json
 7692ebd8dd8fa61c3743e80c59b433035cf47cc24a9a9e48e719d4896152170a  ./plugins/authoring/scripts/adventure
 2a57fde0839baef99d28cf28eb6a70b158405bae918a3bf5919428242a956e1a  ./plugins/authoring/scripts/pages
 72d2ccf3c1811b1a5314d6460f3ad454928fbfc244a6ca5850487262879b64f2  ./plugins/authoring/scripts/ruleset

@@ -1,9 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "authoring",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "author": {
     "name": "Zenrole"
   },
-  "description": "Prepare, validate and revise private tabletop systems, modules and adventures for Zenrole."
+  "description": "Prepare, validate and revise private tabletop systems, modules and adventures for Zenrole.",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true
+    }
+  }
 }
