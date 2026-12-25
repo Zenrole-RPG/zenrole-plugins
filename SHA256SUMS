@@ -1,11 +1,11 @@
-61162289daaa24ce82be35a118d2b351067f94a4377c3456dc654b3c40cd9790  ./.claude-plugin/marketplace.json
+f2da3e8f420485893e8a3e78dd59a690e3044e164256d5f3b187f305a997229e  ./.claude-plugin/marketplace.json
 4e660e0afe52f982e7b07315070525db62263f5b486e752b385fbfc9dbb42756  ./README.md
-d34e760143cd9c9f676807ea1825a347da07b3df09f241a4fe33982bc5b56ecf  ./plugins/zenrole/.claude-plugin/plugin.json
+04920ed68590282cf14fbf7a15cc64624ea006e552fdef4389700b0ec552f058  ./plugins/zenrole/.claude-plugin/plugin.json
 8aede3aef6cb0c46c4bd9ac768ff39993bb29a750057f6788629fc3d6fca1298  ./plugins/zenrole/README.md
 17539ce1b6d703af3333a573492c5a81189f47554bf550a6114e1bf5aedd2f56  ./plugins/zenrole/bases/gumshoe-one-2-one.zenrole
-5f145e2fea387bfe41682e6f397e71a48094cd43535043676abf5adad21c4a82  ./plugins/zenrole/bases/srd52-fifth-edition.zenrole
+7ca116bc3d73382227ca64c15ead82e5f166a7bc8d19cc451e1354f11a3b96cf  ./plugins/zenrole/bases/srd52-fifth-edition.zenrole
 f2c14c2687423ed7c4925ece49cc19e0eedbe87614219e0254f789ddbfbf40be  ./plugins/zenrole/icon.svg
-f5e79466bed5ffd95fe4fcc13e0fce74d55ea5cca672008bcabb8a630d672157  ./plugins/zenrole/plugin.json
+7dd9fb63593a84edeb05f5da107e6f51ffc55bd4be17dab18c779dda488fd90e  ./plugins/zenrole/plugin.json
 864b6052f4514f0d5449ab001efcb4a6f7c94f59471e63112406a448030df6e8  ./plugins/zenrole/scripts/adventure
 2a57fde0839baef99d28cf28eb6a70b158405bae918a3bf5919428242a956e1a  ./plugins/zenrole/scripts/pages
 003dfd38acb8a90cf55b7acbf541fb1e8aeea88e9265a8ea5781cea52cc093f7  ./plugins/zenrole/scripts/render-panel
