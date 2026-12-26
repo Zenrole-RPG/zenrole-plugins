@@ -121,6 +121,36 @@ summary: "The customs building on the quay, shut at night and watched by Jonas, 
   that went missing."
 ---
 
+## The customs ledger
+```yaml
+id: customs-house.ledger
+description: "What the ledger proves and does not prove: the three salt cargoes written off as lost, their
+  dates, Corina Vaz's signature on each and the different hand on the third; what Corina and Captain Ramiro
+  answer when someone shows them the book or quotes the dates."
+source:
+  - document: adventure
+    pdf_pages: [21, 22]
+filed_under: [corina-vaz, ramiro]
+```
+
+(the text for the GM)
+````
+
+At the customs house the table reaches it through the place. Weeks later, at Corina's dinner, a player says "I
+put the three dates to her": nothing names the customs house. Corina's summary says she signed for the lost
+cargoes. Filing the ledger under Corina too makes that route explicit. Its description
+should still tell a reader what the ledger establishes about her.
+
+**A trigger** is a Markdown file under `triggers/`: a YAML header with `id` (unique in the package), `title`,
+`when` (read with the title when offered), `once` (`true` when it happens a single time;
+left out otherwise) and `source` (as a chunk's), then the text for the GM.
+
+**`doubts.md`** — what the source leaves open or contradicts: where, the readings, what each changes. A doubt
+that changes how a chunk is played is also said in that chunk.
+
+Keep originals outside the release and use their actual byte counts and SHA-256 digests.
+Inspect page images where tables, columns and maps carry information. Cite the source page.
+
 ## Battle preparation
 
 Read the target release's forms. A GM should be able to open the scene from its
@@ -152,33 +182,3 @@ report what still needs manual placement. Never invent package fields.
   image references and drawing overrides. If generation fails, keep the board usable
   and report the gap. Check the packed file size and report which encounters,
   shared maps and backgrounds were prepared, plus any unresolved enemies.
-
-## The customs ledger
-```yaml
-id: customs-house.ledger
-description: "What the ledger proves and does not prove: the three salt cargoes written off as lost, their
-  dates, Corina Vaz's signature on each and the different hand on the third; what Corina and Captain Ramiro
-  answer when someone shows them the book or quotes the dates."
-source:
-  - document: adventure
-    pdf_pages: [21, 22]
-filed_under: [corina-vaz, ramiro]
-```
-
-(the text for the GM)
-````
-
-At the customs house the table reaches it through the place. Weeks later, at Corina's dinner, a player says "I
-put the three dates to her": nothing names the customs house. Corina's summary says she signed for the lost
-cargoes. Filing the ledger under Corina too makes that route explicit. Its description
-should still tell a reader what the ledger establishes about her.
-
-**A trigger** is a Markdown file under `triggers/`: a YAML header with `id` (unique in the package), `title`,
-`when` (read with the title when offered), `once` (`true` when it happens a single time;
-left out otherwise) and `source` (as a chunk's), then the text for the GM.
-
-**`doubts.md`** — what the source leaves open or contradicts: where, the readings, what each changes. A doubt
-that changes how a chunk is played is also said in that chunk.
-
-Keep originals outside the release and use their actual byte counts and SHA-256 digests.
-Inspect page images where tables, columns and maps carry information. Cite the source page.
