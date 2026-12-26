@@ -151,34 +151,71 @@ that changes how a chunk is played is also said in that chunk.
 Keep originals outside the release and use their actual byte counts and SHA-256 digests.
 Inspect page images where tables, columns and maps carry information. Cite the source page.
 
-## Battle preparation
+## Board preview
 
-Read the target release's forms. A GM should be able to open the scene from its
-encounter id, adjust for what happened in play and start initiative only if a fight
-breaks out. Keep that id, the map id, enemy references and alternate entrances with
-the scene. If the ruleset lacks a form, put the missing setup in GM notes and
-report what still needs manual placement. Never invent package fields.
+Keep one public background per setting in `map-art/` under the adventure root.
+Use a neutral filename. Follow the target's forms for names, formats, terrain
+and drawing controls. Check the packed size. Keep previews outside the adventure.
 
-- Prepare the major battles first, then optional fights, ambushes and reinforcements.
-  Resolve every enemy to a working stat block. Use exact catalog ids for unchanged
-  creatures and prepare adventure definitions for unique or modified ones. Give
-  counts, sides, positions and any conditions for later arrivals. Preserve rolls
-  and choices for play. For random tables reuse maps and formations by environment.
-- Follow the printed map and scale wherever supplied. Where missing, design the
-  grid and obstacles from the narrative. Mark inferred staging in review notes.
-  Keep approaches, exits, cover, sight lines and movement plausible. Suggest
-  passable party starts the GM can change. Check placements against the terrain,
-  including alternate approaches. Preserve distances, obstacles and relevant
-  conditions in prose for play with the grid off.
-- When the current model has image generation and the ruleset supports backgrounds,
-  generate one per distinct tactical setting without asking for individual approval.
-  Use an original overhead composition with consistent lighting, materials and scale.
-  Fill the board edge to edge in its aspect ratio. Align landmarks with cells and
-  leave tokens legible. Omit grids, labels, creatures, door states and secrets.
-  The entire image is public even under fog. Use a neutral filename in `map-art/`.
-  Compare the image with a grid and terrain overlay before delivery. Correct any
-  misleading geometry. Keep mechanical obstacles even when painted.
-- Without generation, finish the same setup with visible terrain and omit missing
-  image references and drawing overrides. If generation fails, keep the board usable
-  and report the gap. Check the packed file size and report which encounters,
-  shared maps and backgrounds were prepared, plus any unresolved enemies.
+For the bundled fifth-edition SRD use a fresh output directory per inspection.
+Pass the actual encounter file under the definitions folder, including
+`encounter.json` for a fight already underway. The tool reads the referenced
+`maps/<id>.json` beside the encounters folder. The definitions folder sits
+directly under the adventure root.
+
+```
+render-panel encounter path/to/definitions/encounters/watch.json tmp/watch-1
+```
+
+Open **both** PNGs. These are author diagrams without fog or live sight.
+Keep both private. `board.png` shows the entire background stretched to the
+grid with symbols for non-secret terrain that requests drawing. The game
+uses different artwork and can outline tiles even when drawing is suppressed. `private.png` overlays all terrain,
+including transparent blockers and hidden cells (pink), and the full formation.
+On each terrain cell the left stripe marks solid (orange) or passable (mint).
+The right stripe shows sight obstruction (full, half or none).
+Blue marks suggested starts or opening characters, red marks creatures.
+`#` means wall, × closed door, / open door, □ crate, ♣ tree. @ and L number
+points and lights in the printed lists. Compare image dimensions with grid
+proportions. In the SRD use `draw: false` for painted obstacles, or
+`drawTerrain: false` with `draw: true` on features the board must still draw.
+
+For large grids also check coordinates in the files. If the tool is unavailable
+or the system differs, use its equivalent or make local overlays from the
+forms. A successful render says nothing about creature definitions or fidelity.
+Run the ruleset checks too. Never claim alignment without seeing it.
+
+## Presentation files
+
+In `presentation/presentation.yaml` give the facts once. Use `length: one_shot` for a standalone
+case or `length: campaign` for a longer story. Set `prepared_character` to true or false. Give
+`starting_level` as a positive integer only when the game starts at a particular level.
+
+Write `presentation/en.yaml` and `presentation/pt-BR.yaml`, one natural rendition per language.
+Use the following plain text fields in each file.
+
+- `title` — the adventure title, suitable as a campaign name (one line, up to 120 characters).
+- `hook` — one sentence that invites the player into the opening situation.
+- `synopsis` — a short account of the premise and what the player gets to do.
+- `scope` — the part available to play, explicit about where a partial preparation ends.
+- `character` — who the player is or how they will create their character.
+- `cover` — a brief description of one distinctive image safe to see before play.
+
+### Draw and review the cover
+
+Draw a cover only when asked to and given an image generator. Otherwise write the `cover`
+text, report that no cover was drawn and keep any previous cover.
+
+Check the English `cover` against what the player can see at the opening. Include the setting and
+period the artist needs. Run `adventure cover-prompt <folder>` and draw from this prompt.
+Keep any added visual detail within the public premise. Never send private material. Inspect the original and run
+`adventure cover <image> tmp/<unique-draft>.webp` for the shelf crop.
+
+For a smaller download, use `cwebp -q 87 -m 6 <draft.webp> -o tmp/<shelf>.webp` when available.
+Review the file that will actually be installed.
+
+Look at the draft at full size and at shelf size. Check that the subject reads clearly,
+the setting is right, the crop works, and no text, marks or story secrets are visible.
+Only keep a reviewed image, as `presentation/cover.webp`. If the image fails, report what you saw
+and keep the previous cover if there was one. Ask before drawing again.
+Check the package digest again after installing the art.

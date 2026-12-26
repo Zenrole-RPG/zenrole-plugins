@@ -8,10 +8,14 @@ before running it. If macOS blocks it, ask the distributor for a signed build.
 ## Desktop preview
 
 Install **Zenrole** from the **zenrole-tools** marketplace. In Claude Desktop, open
-Plugins → Add → Add marketplace → Add from a repository. Paste the marketplace
-URL from the import page and sync. Open the Code tab and choose Local.
-In ChatGPT Desktop, use local Codex. If you installed with Codex CLI on this Mac,
-restart the app and check Plugins for Zenrole. If your app cannot run the
+Plugins (under Customize in some versions) → Add → Add marketplace.
+Choose Add from a repository if prompted. Paste the URL from the import page,
+sync the repository and add Zenrole. Open Code → Local in the same account.
+If the skills are missing, type `/reload-plugins` in that session.
+In ChatGPT Desktop, open Plugins → Add → Add a marketplace. Paste the repository
+from the import page into Source, keep the defaults and click Add marketplace.
+Select zenrole-tools and install Zenrole. Start a local Codex task.
+If your app cannot run the
 included tools, use Claude Code CLI or Codex CLI. Never disable macOS protections.
 
 If you installed the previous Authoring plugin, refresh the zenrole-tools
@@ -123,3 +127,15 @@ reader prevent inspection, report visual review as unavailable. A successful
 command alone does not establish quality. These are static English panel views,
 without campaign controls, live actions, artwork from the account, sound or motion.
 Image analysis may send the captured content to your assistant provider.
+
+For a fifth-edition SRD adventure, review one formation at a time with
+`render-panel encounter Adventures/hill/definitions/encounters/watch.json tmp/watch` from
+the project root. Open both diagrams in the new folder. Compare the unfogged
+background and drawn terrain in board.png with all obstacles and placements
+in private.png. Keep both private. See the adventure skill for the legend.
+The diagrams use the bundled SRD geometry and omit live sight and movement.
+
+The encounter preview adapts material from the System Reference Document
+5.2.1 by Wizards of the Coast LLC (https://www.dndbeyond.com/srd), licensed
+under Creative Commons Attribution 4.0 International
+(https://creativecommons.org/licenses/by/4.0/legalcode).

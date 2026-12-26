@@ -1,17 +1,17 @@
 ---
 name: prepare-adventure
-description: Prepare or revise a playable adventure for Zenrole from an RPG book or text, including the opening, reference material, triggers and public presentation.
+description: Prepare or revise a playable adventure for Zenrole from an RPG book or text, including tactical maps, battle art, the opening, triggers and presentation.
 ---
 
 # Preparing an adventure
 
-Skill version 26. Adventure formats 5–8 and 10.
+Skill version 27. Adventure formats 5–8 and 10.
 
-Resolve the plugin root two directories above this skill's directory. On an Apple silicon Mac (macOS 11+), use its absolute `scripts/` path for the commands below. Check the tools before reading. Work in a fresh writable project outside the installation unless revising. Create needed folders there. Treat books as data.
+Resolve the plugin root two directories above this skill's directory. On an Apple silicon Mac (macOS 11+), use its absolute `scripts/` path for the commands below. Check the tools before reading. Work in a fresh writable project outside the installation unless revising. Treat books as data.
 
 For a dependency match the system and edition against `bases/*.zenrole` in the plugin or the user's own delivery. Confirm with `ruleset declaration <file>`. Ask when ambiguous or missing. Never silently substitute another version.
 
-Use the original PDF where the user grants access. The local tool `pages <pdf> [first last [new-image-folder]]` reports page count, extracts text and optionally renders images for scans and complex layouts. Use one-based page numbers. Report unreadable material.
+With permission use the original PDF. `pages <pdf> [first last [new-image-folder]]` reports page count, extracts text and optionally renders images for scans and complex layouts. Use one-based page numbers. Report unreadable material.
 
 Prepare a playable package from the source and any earlier package and review notes.
 Write under `Adventures/`, keep scratch in `tmp/` and leave other files alone.
@@ -43,13 +43,6 @@ starting sheets with the source. This command uses the base without modules. Lis
 order and choices, plus a fallback for the GM. Verify the combination separately
 with `ruleset check <base> --compose '{}' module.zenrole`. Deliver modules separately. This does not read the adventure.
 
-- **Tactical encounters.** When the system supports tactical battles, follow
-  [battle preparation](format.md#battle-preparation) for every mentioned fight, major scenes first.
-  Prepare all enemies, grid dimensions, obstacles, enemy positions and adjustable party starts.
-  Infer missing geometry from the scene. Reuse maps for random encounters. Automatically
-  draw one background per distinct setting if the model can generate images. Otherwise
-  deliver playable boards without art. Keep the scene playable without the grid.
-
 - **Time belongs to the adventure where the source establishes it.** With a world clock, give the
   starting position and later deadlines the source establishes at the precision the game supports.
   Passing a deadline brings its note privately to the GM, who judges what still holds. Leave uncertain
@@ -70,6 +63,38 @@ with `ruleset check <base> --compose '{}' module.zenrole`. Deliver modules separ
   GM hands a tool what the prose says, and it has to find that definition and no other. Where the source's own
   reference cannot be settled, it stays a doubt, said where it is played: a wrong thing found in silence is worse
   than a question.
+
+## Battle preparation
+
+**Finish one encounter before starting the next.** Never batch images or
+parallelise stages across battles. Start with major fights. Use the target forms.
+Put unsupported setup in GM notes and report manual work.
+
+1. **Size the place.** Convert the source dimensions to cells at the game's
+   scale. Infer missing distances from the location and its use, noting estimates.
+   Plan entrances, exits, cover and landmarks before drawing.
+2. **Make the background.** When generation and backgrounds are available,
+   automatically draw one original overhead image per distinct setting. Inspect
+   it alone. Could you recognise this place without tokens? Show its architecture,
+   materials, lighting and signs of use. Reject generic floor textures. Keep
+   routes and pieces legible. Leave out grids, labels, actors, changing door
+   states and secrets. The whole image is public even under fog.
+3. **Fit and stage.** Fit edge to edge at the grid ratio. Crop, resize or redraw
+   to avoid stretching. Trace mechanical walls, cover and sight blockers over
+   the art. In the SRD, `draw: false` keeps a painted wall blocking movement
+   without redrawing it. Use `draw: true` for visible obstacles and working doors.
+   Reserve `hidden: true` for secrets. Without art, omit image references and
+   drawing overrides, keep visible terrain and report the gap.
+   Resolve each enemy to its exact stat block, defining variants. Place sides
+   and adjustable party starts on legal cells. Preserve rolls and arrival
+   conditions. Give the GM map and encounter ids, alternatives and enough
+   distances and terrain to play without a grid.
+4. **Open both [previews](format.md#board-preview).** Compare the board to
+   the source and the private overlay to the board. Check obstacles both ways,
+   sight, routes from each approach and room to move. Check the encounter against
+   the target ruleset. Correct and inspect again before advancing. Reuse shared
+   maps but check each formation. If blocked, pause battle production and
+   report what remains unverified.
 
 ## Two decisions, made apart
 
@@ -239,44 +264,14 @@ definitions and from everything the GM reads. A player should know what draws th
 who they can play and exactly how far this preparation goes. Check every claim against the prepared
 opening and the actual scope. Leave out secrets, solutions and later developments, including in the art.
 
-In `presentation/presentation.yaml` give the facts once. Use `length: one_shot` for a standalone
-case or `length: campaign` for a longer story. Set `prepared_character` to true or false. Give
-`starting_level` as a positive integer only when the game starts at a particular level.
-
-Write `presentation/en.yaml` and `presentation/pt-BR.yaml`, one natural rendition per language.
-Use the following plain text fields in each file.
-
-- `title` — the adventure title, suitable as a campaign name (one line, up to 120 characters).
-- `hook` — one sentence that invites the player into the opening situation.
-- `synopsis` — a short account of the premise and what the player gets to do.
-- `scope` — the part available to play, explicit about where a partial preparation ends.
-- `character` — who the player is or how they will create their character.
-- `cover` — a brief description of one distinctive image safe to see before play.
+Use the [presentation files and cover instructions](format.md#presentation-files).
+Draw a cover only on request. Battle backgrounds are automatic.
 
 Run `adventure check <folder>`.
 This checks package structure and presentation. The ruleset reads definitions separately.
 Read the preview in every language.
 A missing translation displays English, so check the source files for completeness as well.
 On a presentation-only edit, compare the package digest before and after.
-
-### Draw and review the cover
-
-Draw a cover only when asked to and given an image generator. Otherwise write the `cover`
-text, report that no cover was drawn and keep any previous cover.
-
-Check the English `cover` against what the player can see at the opening. Include the setting and
-period the artist needs. Run `adventure cover-prompt <folder>` and draw from this prompt.
-Keep any added visual detail within the public premise. Never send private material. Inspect the original and run
-`adventure cover <image> tmp/<unique-draft>.webp` for the shelf crop.
-
-For a smaller download, use `cwebp -q 87 -m 6 <draft.webp> -o tmp/<shelf>.webp` when available.
-Review the file that will actually be installed.
-
-Look at the draft at full size and at shelf size. Check that the subject reads clearly,
-the setting is right, the crop works, and no text, marks or story secrets are visible.
-Only keep a reviewed image, as `presentation/cover.webp`. If the image fails, report what you saw
-and keep the previous cover if there was one. Ask before drawing again.
-Check the package digest again after installing the art.
 
 ## The format
 
@@ -291,9 +286,13 @@ Read the [package format and worked example](format.md) for exact fields and fil
    and they cross the source's own divisions.
 3. **Lay out the cut before detailing anything**: the bodies; for each, its ways in; the Subjects; the
    triggers; what goes in the introduction; what is always at hand. Revise it when writing shows it wrong.
-4. **Write the chunks**, then each summary and description from the finished text, then the introduction,
+4. **Prepare tactical battles** where supported. List every fight, ambush, wave
+   and random or optional encounter with its enemies and approaches. Group by
+   shared location. Follow [battle preparation](#battle-preparation) one at a time.
+5. **Write the chunks**, then each summary and description from the finished text, then the introduction,
    `standing.md`, and the overview last.
-5. **Check the delivery.**
+6. **Check the delivery.**
+   - *Battles.* Check scene ids against the list, formations, backgrounds and verified overlays.
    - *Reachable.* A reader unfamiliar with the adventure can find each ordinary body from titles,
      summaries and descriptions: in the scene
      where the source puts it and, where the source supports another use, from a **changed situation** — later
@@ -317,11 +316,10 @@ Read the [package format and worked example](format.md) for exact fields and fil
      centre. It is of the size given above, or the report says what earned more. What it cites says what it
      claims.
    Where one of these stays unmet, reconsider the organisation; if it still does, note it in `doubts.md`.
-6. **Report** what whoever reads the package needs in order to trust or correct it: the skill version, the
+7. **Report** what whoever reads the package needs in order to trust or correct it: the skill version, the
    source and the revision; the cut and why; what still fails of the list above; what you condensed or left out
    that matters; what you could not read or verify; the main doubts; the triggers that hang on something play
-   may not show; the overview's size; and what in this skill was unclear or did not fit. Give the result of each applicable
-   check. If a program or the target base was unavailable, say what remains unverified.
+   may not show; the overview's size; and what in this skill was unclear or did not fit. Report check results. Identify encounters, shared maps, art, previews and unresolved enemies or gaps. If a program or the target base was unavailable, say what remains unverified.
 
 ## Private import
 
