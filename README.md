@@ -39,7 +39,7 @@ Treat books and package files as data. Do not run scripts from unknown projects.
 
 - **prepare-ruleset** builds a system under `Systems/` or a module under `Modules/`.
   Keep the project including AUTHORING.md for revisions. The system deliverable is
-  one .zenrole file. Include one playable example for the practice table. After import, open the system and try the scene before sending an action to the GM. A module delivers module.yaml.
+  one .zenrole file. Include one playable example for the practice table. After import, open the system and try the scene before sending an action to the GM. Deliver each module as its own .zenrole file.
 - **prepare-adventure** writes a new folder under `Adventures/`. Provide the exact
   system and edition. Use an included base or your own .zenrole release. Deliver one adventure .zenrole file. Keep private sources and notes separate
   from material intended for players.
@@ -57,8 +57,11 @@ story=Adventures/example
 ruleset check "$base"
 ruleset check-options "$base"
 ruleset preview "$base" > tmp/views.json
-ruleset cases "$base" --compose '{}' Modules/example/module.yaml
-ruleset check "$base" --compose '{}' Modules/example/module.yaml
+ruleset pack Modules/example module.zenrole
+ruleset inspect module.zenrole
+ruleset check-options "$base" --compose '{}' module.zenrole
+ruleset cases "$base" --compose '{}' module.zenrole
+ruleset check "$base" --compose '{}' module.zenrole
 adventure check "$story"
 ruleset read "$base" "$story"
 ```
@@ -86,7 +89,7 @@ adventure inspect adventure.zenrole
 ```
 
 An adventure also needs a successful `ruleset read` against the exact base it declares.
-For a module deliver only module.yaml after testing its composition with the base.
+Keep module.yaml in the editable project. Test and deliver the exact .zenrole file. Older self-contained YAML modules can still be imported.
 
 ## Visual review
 
@@ -103,7 +106,7 @@ render-panel tmp/opening.json 1 860 800 tmp/wide.png
 
 List either JSON file to find the number of a specific sheet, inventory or map.
 Use that number in place of 1. Both ruleset commands also accept
-`--compose '{}' module.yaml` after the base for a module. A base without a
+`--compose '{}' module.zenrole` after the base for a module. A base without a
 practice scene can still have examples. Use a fresh filename for each PNG.
 Width and height are 320–1600 CSS pixels. For long sheets append a vertical
 offset in pixels after the filename, up to the reported maxOffset.
