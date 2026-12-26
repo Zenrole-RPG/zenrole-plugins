@@ -15,7 +15,7 @@ included tools, use Claude Code CLI or Codex CLI. Never disable macOS protection
 If you installed the previous Authoring plugin, refresh the zenrole-tools
 marketplace, install Zenrole and remove Authoring. Open a new local session.
 In Claude Code, type `/zenrole:` to find `/zenrole:prepare-ruleset`,
-`/zenrole:prepare-adventure` and `/zenrole:audit-ruleset`.
+`/zenrole:prepare-adventure`, `/zenrole:audit-ruleset` and `/zenrole:audit-adventure`.
 
 ## Prepare a book
 
@@ -45,6 +45,9 @@ Treat books and package files as data. Do not run scripts from unknown projects.
   from material intended for players.
 - **audit-ruleset** reviews a copy in a fresh session with the same source and scope.
   Ask for independent findings before sharing the author's conclusions.
+- **audit-adventure** reviews fidelity, scene discovery, battles, spoilers and the
+  final delivery. Start a fresh session with the book, agreed scope, project folder,
+  exact dependencies and .zenrole file. A file alone permits only a limited review.
 
 ## Check your work
 
