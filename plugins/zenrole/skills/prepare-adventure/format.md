@@ -15,6 +15,7 @@ inscription, a riddle, a pun. The table may play in any language: the GM is told
   presentation/    public facts and localized texts, outside the game package
   subjects/        Subjects — may be grouped in subfolders for whoever browses
   definitions/     formats 7, 8 and 10: the files the ruleset reads, and nothing else — under the name the manifest gives
+  map-art/         optional public board backgrounds, one file per setting
   triggers/        triggers, one file each; often empty
   doubts.md
 ```
@@ -119,6 +120,38 @@ summary: "The customs building on the quay, shut at night and watched by Jonas, 
   ear: how to get in, what the records room holds, and the ledger that shows who signed for the salt cargoes
   that went missing."
 ---
+
+## Battle preparation
+
+Read the target release's forms. A GM should be able to open the scene from its
+encounter id, adjust for what happened in play and start initiative only if a fight
+breaks out. Keep that id, the map id, enemy references and alternate entrances with
+the scene. If the ruleset lacks a form, put the missing setup in GM notes and
+report what still needs manual placement. Never invent package fields.
+
+- Prepare the major battles first, then optional fights, ambushes and reinforcements.
+  Resolve every enemy to a working stat block. Use exact catalog ids for unchanged
+  creatures and prepare adventure definitions for unique or modified ones. Give
+  counts, sides, positions and any conditions for later arrivals. Preserve rolls
+  and choices for play. For random tables reuse maps and formations by environment.
+- Follow the printed map and scale wherever supplied. Where missing, design the
+  grid and obstacles from the narrative. Mark inferred staging in review notes.
+  Keep approaches, exits, cover, sight lines and movement plausible. Suggest
+  passable party starts the GM can change. Check placements against the terrain,
+  including alternate approaches. Preserve distances, obstacles and relevant
+  conditions in prose for play with the grid off.
+- When the current model has image generation and the ruleset supports backgrounds,
+  generate one per distinct tactical setting without asking for individual approval.
+  Use an original overhead composition with consistent lighting, materials and scale.
+  Fill the board edge to edge in its aspect ratio. Align landmarks with cells and
+  leave tokens legible. Omit grids, labels, creatures, door states and secrets.
+  The entire image is public even under fog. Use a neutral filename in `map-art/`.
+  Compare the image with a grid and terrain overlay before delivery. Correct any
+  misleading geometry. Keep mechanical obstacles even when painted.
+- Without generation, finish the same setup with visible terrain and omit missing
+  image references and drawing overrides. If generation fails, keep the board usable
+  and report the gap. Check the packed file size and report which encounters,
+  shared maps and backgrounds were prepared, plus any unresolved enemies.
 
 ## The customs ledger
 ```yaml
