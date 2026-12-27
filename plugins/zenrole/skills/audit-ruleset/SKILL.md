@@ -5,7 +5,7 @@ description: Independently review a prepared RPG ruleset or module against the b
 
 # Audit a ruleset
 
-Skill version 10.
+Skill version 11.
 
 For a system, check whether a playable sandbox is provided, the public openings agree with
 the initial sheets, the player can act immediately, and every supported battle mode works.
@@ -35,6 +35,10 @@ Use the sibling prepare-ruleset skill for the current package contract and its
 record the candidate identity. Run the applicable checks yourself. For a module, inspect the delivered file with `ruleset inspect <module.zenrole>`. Test that file without the author’s folder and compare the
 same base and choices with and without it, including the requested dependency order.
 Compare a fresh pack of the project with the original using the same kit. Check for private files or notes in the delivery. Read executable changes before loading trusted combinations. They can see private state.
+Packing checks delivery structure. Use `ruleset read <base> <story>` with the same
+composition suffix for a supplied adventure. Verify base and selected startup.
+Report any limits and missing material separately. A startup check does not prove
+later actions fit. Private import does not run outcome tests.
 Compare `check`, `check-options`, `cases` and `preview` with identical `--compose` arguments.
 Inspect replaced records, wrappers and named expectation changes. Try both orders
 for overlapping changes, then disable one. Confirm a replaced implementation really

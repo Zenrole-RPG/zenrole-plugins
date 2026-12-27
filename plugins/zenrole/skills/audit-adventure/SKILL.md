@@ -5,7 +5,7 @@ description: Independently audit a prepared Zenrole adventure against its source
 
 # Audit an adventure
 
-Skill version 2.
+Skill version 3.
 
 Review a read-only candidate in a fresh session. Give the user a decision about
 this version and reproducible findings for its author. Keep the report private
@@ -114,9 +114,10 @@ future encounters have not already begun. Read the delivered file too and
 compare results. A successful read establishes acceptance by that base.
 For required modules verify versions, order, choices and fallback. Read
 executable changes before loading any modules. Use
-`ruleset check <base> --compose '<choices-json>' <module.zenrole> ...` for trusted
-combinations. This checks the composition separately. It does not read the
-adventure with modules active.
+`ruleset read <base> <file> --compose '<choices-json>' <module.zenrole> ...`
+for trusted combinations. Check both the base and selected startup diagnostics.
+Packing alone establishes neither. Compare encounter and creature counts against
+the source. Report any reduction, the failed stage and the applicable limit.
 
 Inspect the delivered inventory for omissions and private working files. Compare
 source sizes and SHA-256 hashes against the originals. Repack a disposable release

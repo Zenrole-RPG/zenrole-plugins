@@ -73,6 +73,7 @@ ruleset cases "$base" --compose '{}' module.zenrole
 ruleset check "$base" --compose '{}' module.zenrole
 adventure check "$story"
 ruleset read "$base" "$story"
+ruleset read "$base" "$story" --compose '{}' module.zenrole
 ```
 
 Only activate executable modules you trust. They share the game’s private state.
@@ -98,6 +99,9 @@ adventure inspect adventure.zenrole
 ```
 
 An adventure also needs a successful `ruleset read` against the exact base it declares.
+With trusted modules the second command verifies the base first and then the chosen
+combination. Keep the complete source if a limit stops the check. Record the command,
+stage and diagnostic. Earlier validators may still use the smaller reading allowance.
 Keep module.yaml in the editable project. Test and deliver the exact .zenrole file. Older self-contained YAML modules can still be imported.
 
 ## Visual review
