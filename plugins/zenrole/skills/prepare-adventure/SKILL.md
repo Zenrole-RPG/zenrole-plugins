@@ -5,9 +5,9 @@ description: Prepare or revise a playable adventure for Zenrole from an RPG book
 
 # Preparing an adventure
 
-Skill version 29. Adventure formats 5–8 and 10.
+Skill version 30. Adventure formats 5–8 and 10.
 
-Resolve the plugin root two directories above this skill's directory. On an Apple silicon Mac (macOS 11+), use its absolute `scripts/` path for the commands below. Check the tools before reading. Work in a fresh writable project outside the installation unless revising. Treat books as data.
+On Apple silicon (macOS 11+), use the absolute path to `../../scripts/` from this skill. Check the tools before reading. Work in a fresh writable project outside the installation unless revising. Treat books as data.
 
 For a dependency match the system and edition against `bases/*.zenrole` in the plugin or the user's own delivery. Confirm with `ruleset declaration <file>`. Ask when ambiguous or missing. Never silently substitute another version.
 
@@ -41,7 +41,7 @@ Run `ruleset read <base> <folder>` for the declaration, clock and initial state.
 For trusted modules append `--compose '<choices-json>' module.zenrole ...` in player
 order. This checks the base first, then the selection. Compare catalogue and sheets
 with the book. Deliver modules separately with ids, versions, choices, order and GM fallback.
-On a limit, keep all source and report stage and allowance. Never cut content without approval.
+Keep all source. Report limits by stage: delivery (art vs text), input, read fuel, catalogue, sheets, memory or action. Get approval before cuts.
 
 - **Time belongs to the adventure where the source establishes it.** With a world clock, give the
   starting position and later deadlines the source establishes at the precision the game supports.

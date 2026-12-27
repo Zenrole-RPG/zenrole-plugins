@@ -5,7 +5,11 @@ description: Independently audit a prepared Zenrole adventure against its source
 
 # Audit an adventure
 
-Skill version 4.
+Skill version 5.
+
+Distinguish delivery size (including art), definition input, read fuel, catalogue
+and sheet bytes, interpreter memory and action limits. Record the failing stage
+and the tool's figures. Check for content lost to fit a limit.
 
 Review a read-only candidate in a fresh session. Give the user a decision about
 this version and reproducible findings for its author. Keep the report private
