@@ -5,7 +5,7 @@ description: Independently audit a prepared Zenrole adventure against its source
 
 # Audit an adventure
 
-Skill version 3.
+Skill version 4.
 
 Review a read-only candidate in a fresh session. Give the user a decision about
 this version and reproducible findings for its author. Keep the report private
@@ -80,7 +80,9 @@ encounter, major fights first. Judge the delivered result. A final package
 cannot establish the order in which images were made.
 
 - Follow scene instructions through map and formation ids to counts, sides,
-  correct stat blocks, variants and conditional arrivals. Can the GM run the
+  correct stat blocks, variants and conditional arrivals. Check peak occupancy
+  including the party and fallen pieces against the target release. Flag foes
+  omitted, merged or delayed just to fit. Can the GM run the
   scene without a grid? Flag missing setups even if the package passes checks.
 - Inspect the actual art alone. Can you identify the location from its
   landmarks, materials and lighting? Flag generic tiling, distortion, baked

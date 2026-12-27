@@ -5,7 +5,7 @@ description: Independently review a prepared RPG ruleset or module against the b
 
 # Audit a ruleset
 
-Skill version 11.
+Skill version 12.
 
 For a system, check whether a playable sandbox is provided, the public openings agree with
 the initial sheets, the player can act immediately, and every supported battle mode works.
@@ -69,6 +69,9 @@ Predict the outcome before running it. Use an equivalent unseen case for other r
   including units and notes. Report the sample size and any unreadable material.
 - Exercise new cases through the supported interface in a disposable copy. Check an interacting
   option or transition when relevant. Inspect actual events and widget examples for disclosure.
+  For tactical play test a crowded formation with arrivals. Check the GM can
+  distinguish each turn, see reactions and track all pieces within text and
+  work limits. Check the public map and roster for leaks.
   Inspect actual images using [visual review](../../README.md#visual-review), including the practice
   opening and difficult narrow and wide layouts. Distinguish images seen from data checks.
 - Read the author's evidence last. Reproduce a consequential defect in a copy and see whether
