@@ -107,6 +107,16 @@ Keep module.yaml in the editable project. Test and deliver the exact .zenrole fi
 On an Apple silicon Mac, use the plugin's scripts directory. Run in a writable
 project with a tmp folder. Keep the images out of the delivery.
 
+For Linux test builds, previews use an installed Chrome or Chromium in the
+environment where the assistant runs. If neither is found, guide the user in
+their language. In the distribution’s software manager, search for **Chromium**,
+select the browser and choose **Install**. If unavailable, offer
+[Google Chrome for Linux](https://www.google.com/chrome/). Once installed,
+retry the same preview. If a browser was found but could not start, report
+the startup problem separately. Never disable the sandbox or install software
+on the user’s behalf without permission. Continue checks that need no browser
+and identify any images you could not inspect.
+
 ```sh
 ruleset practice "$base" > tmp/opening.json
 ruleset preview "$base" > tmp/examples.json
