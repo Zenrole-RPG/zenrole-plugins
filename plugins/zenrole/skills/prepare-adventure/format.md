@@ -203,8 +203,11 @@ Use the following plain text fields in each file.
 
 ### Draw and review the cover
 
-Draw a cover only when asked to and given an image generator. Otherwise write the `cover`
-text, report that no cover was drawn and keep any previous cover.
+Always write the `cover` description. If the adventure has no cover and your model
+can generate images, automatically create an original, spoiler-free illustration
+that captures the adventure. Keep an existing cover unless the user requests a
+replacement. Without image generation, report that no new cover was drawn and
+continue preparing the adventure.
 
 Check the English `cover` against what the player can see at the opening. Include the setting and
 period the artist needs. Run `adventure cover-prompt <folder>` and draw from this prompt.
