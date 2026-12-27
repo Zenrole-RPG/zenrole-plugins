@@ -1,6 +1,6 @@
 # Zenrole authoring plugin
 
-This build targets Apple silicon Macs running macOS 11 or later. Visual inspection also requires current WebKit support for container queries, :has(), dynamic viewport units and color mixing. The reader respects PDF copy restrictions. Use a trusted build and verify its origin
+This build targets Apple silicon Macs running macOS 11 or later. Static widget inspection also requires current WebKit support for container queries, :has(), dynamic viewport units and color mixing. The reader respects PDF copy restrictions. Use a trusted build and verify its origin
 before running it. If macOS blocks it, ask the distributor for a signed build.
 
 ## Desktop preview
@@ -135,7 +135,7 @@ For a fifth-edition SRD adventure, review one formation at a time with
 the project root. Open both diagrams in the new folder. Compare the unfogged
 background and drawn terrain in board.png with all obstacles and placements
 in private.png. Keep both private. See the adventure skill for the legend.
-The diagrams use the bundled SRD geometry and omit live sight and movement.
+The diagrams run locally without a web view, use the bundled SRD geometry and omit live sight and movement.
 
 The encounter preview adapts material from the System Reference Document
 5.2.1 by Wizards of the Coast LLC (https://www.dndbeyond.com/srd), licensed
