@@ -94,7 +94,7 @@ and from the situation without seeing its summary.
 | --- | --- | --- |
 | `id`, `title` | reference lookup and saved campaigns | A person's name is their title. |
 | `summary` | reference lookup | Required. |
-| `lookup_only` | reference lookup | Optional boolean in format 10. Defaults to false. |
+| `lookup_only` | reference lookup | Optional boolean in formats 10 and 11. Defaults to false. |
 | `other_names`, `descriptors` | reference lookup | The source's names and phrases for it. |
 | `place`, `links` | the GM, when browsing | Optional: where it is, in words; identifiers of what it involves. |
 
@@ -222,3 +222,37 @@ the setting is right, the crop works, and no text, marks or story secrets are vi
 Only keep a reviewed image, as `presentation/cover.webp`. If the image fails, report what you saw
 and keep the previous cover if there was one. Ask before drawing again.
 Check the package digest again after installing the art.
+
+## Required modules
+
+Use **format 11** for a private adventure that needs another book to work.
+Keep the opening, definitions, optional clock and lookup-only material as in
+format 10. Use only trusted modules. Inspect their executable changes first.
+
+Name the books the adventure uses directly after `--require`. Supply the other
+files they depend on after `--with`. For example, if Islands requires Sailing
+and the adventure uses Islands directly, run the following.
+
+```sh
+ruleset declaration "$base" --require islands.zenrole --with sailing.zenrole
+ruleset read "$base" "$story" --compose '{}' sailing.zenrole islands.zenrole
+```
+
+Between commands, copy the generated `ruleset` and `modules` fields into
+manifest.yaml unchanged. The kit follows declared requirements in the supplied
+files and prints providers first. Supply one compatible release per book.
+With no indirect books omit `--with`. If anything is missing, obtain the exact
+files from the user. Never download or execute an unknown dependency.
+
+Use the generated order for the minimum check. Repeat with any optional books
+and intended choices. Compare the resulting entries with the source. Reuse
+catalogue ids in encounters. For a genuine variant, use a distinct id and
+the system's inheritance form when available. Check what it inherits,
+including actions, size, immunities and limited uses. Keep a full local
+definition when inheritance cannot express the differences.
+
+Read the packed adventure with the same files. Deliver the exact module files
+separately from the adventure. The player imports the system if private, then
+the books, then the adventure. Required books remain active at their fixed
+versions. Changing one requires a new adventure revision. Keep optional books
+out of the lock. Report their ids, versions, order, choices and the GM fallback without them. An independent adventure still has to work on its base alone.

@@ -97,8 +97,12 @@ adventure inspect adventure.zenrole
 ```
 
 An adventure also needs a successful `ruleset read` against the exact base it declares.
-With trusted modules the second command verifies the base first and then the chosen
-combination. Keep the complete source if a limit stops the check. Record the command,
+For required books use adventure format 11. Run
+`ruleset declaration "$base" --require book.zenrole --with provider.zenrole`
+and copy both generated fields into the manifest. Supply only trusted files.
+Read with `--compose '{}'` followed by all required books in generated order.
+The kit checks the minimum first, then any different selection. Distribute
+the exact files separately. New book versions require a new adventure revision. Keep the complete source if a limit stops the check. Record the command,
 stage and diagnostic. Earlier validators may still use the smaller reading allowance.
 Keep module.yaml in the editable project. Test and deliver the exact .zenrole file. Older self-contained YAML modules can still be imported.
 

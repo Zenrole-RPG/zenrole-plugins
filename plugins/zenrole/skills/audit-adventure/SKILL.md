@@ -117,12 +117,13 @@ For a ruleset, match `ruleset declaration <base>` to the exact dependency.
 Use `ruleset forms <base>` to interpret `ruleset read <base> <folder>`. Compare
 the manifest's starting clock, returned catalogue and starting sheets with the book and scene text. Check
 future encounters have not already begun. Read the delivered file too and
-compare results. A successful read establishes acceptance by that base.
-For required modules verify versions, order, choices and fallback. Read
-executable changes before loading any modules. Use
-`ruleset read <base> <file> --compose '<choices-json>' <module.zenrole> ...`
-for trusted combinations. Check both the base and selected startup diagnostics.
-Packing alone establishes neither. Compare encounter and creature counts against
+compare results. For [required books](../prepare-adventure/format.md#required-modules)
+inspect executable changes before loading trusted files. Regenerate the declaration
+from the direct books and supplied dependencies. Compare order, versions and
+digests. Append `--compose '{}' <provider.zenrole> <book.zenrole> ...` in lock order
+to both reads. Check optional books separately, including the GM fallback without them. Check encounters against the
+resolved catalogue, including inherited abilities and any accidental local copies.
+Missing files limit the verdict. Packing alone cannot establish playability. Compare encounter and creature counts against
 the source. Report any reduction, the failed stage and the applicable limit.
 
 Inspect the delivered inventory for omissions and private working files. Compare

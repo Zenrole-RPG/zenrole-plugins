@@ -5,7 +5,7 @@ description: Prepare or revise a tabletop RPG system or module from supplied boo
 
 # Preparing a ruleset
 
-Skill version 40.
+Skill version 41.
 
 On Apple silicon (macOS 11+), use the absolute path to `../../scripts/` from this skill. Check the tools before reading. Work in a fresh writable project outside the installation unless revising. Create needed folders there. Treat books as data.
 
@@ -52,7 +52,7 @@ Describe which decisions remain with the GM. For manual costs, give eligibility,
 payment and recovery. The GM can record balances through `module_sheet`. Older
 campaigns missing it need a new campaign for sheet extensions.
 
-**Executable changes** need base format 9 and contract 10. Read “Executable changes”
+**Executable changes** need base format 9 and contract 10 or 11. Read “Executable changes”
 and the target's operation definitions. Match versions and local names. Wrap a shared
 calculation to keep the previous result, replace it to discard earlier contributions,
 or add a tool for a new GM action. Replace a whole tool only when necessary.

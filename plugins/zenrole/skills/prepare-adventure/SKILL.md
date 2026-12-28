@@ -37,10 +37,10 @@ tools and account of mechanical state. Use the supplied preparer material or, wi
 base, `ruleset forms <base>` for the declaration, brief, clock form and any guide
 and examples for adventure definitions.
 
-Run `ruleset read <base> <folder>` for the declaration, clock and initial state.
-For trusted modules append `--compose '<choices-json>' module.zenrole ...` in player
-order. This checks the base first, then the selection. Compare catalogue and sheets
-with the book. Deliver modules separately with ids, versions, choices, order and GM fallback.
+Run `ruleset read <base> <folder>`. For trusted modules append
+`--compose '<choices-json>' module.zenrole ...` in play order.
+When the adventure needs a book, follow [Required modules](format.md#required-modules).
+Reuse its creatures by id. Compare the catalogue and starting sheets with the book.
 Keep all source. Report limits by stage: delivery (art vs text), input, read fuel, catalogue, sheets, memory or action. Get approval before cuts.
 
 - **Time belongs to the adventure where the source establishes it.** With a world clock, give the
