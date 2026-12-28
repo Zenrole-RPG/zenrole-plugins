@@ -5,11 +5,13 @@ description: Independently review a prepared RPG ruleset or module against the b
 
 # Audit a ruleset
 
-Skill version 13.
+Skill version 14.
 
 Distinguish delivery size (including art), definition input, read fuel, catalogue
 and sheet bytes, interpreter memory and action limits. Record the failing stage
 and the tool's figures. Check for content lost to fit a limit.
+For contract 12 readers with inventory, distinguish a single batch failure
+from exhausted total work. Verify the complete selection of modules and options.
 
 For a system, check whether a playable sandbox is provided, the public openings agree with
 the initial sheets, the player can act immediately, and every supported battle mode works.
