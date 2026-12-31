@@ -15,6 +15,7 @@ inscription, a riddle, a pun. The table may play in any language: the GM is told
   presentation/    public facts and localized texts, outside the game package
   subjects/        Subjects — may be grouped in subfolders for whoever browses
   definitions/     formats 7, 8 and 10: the files the ruleset reads, and nothing else — under the name the manifest gives
+  portraits/       optional public participant portraits
   map-art/         optional public board backgrounds, one file per setting
   triggers/        triggers, one file each; often empty
   doubts.md
@@ -152,6 +153,12 @@ Keep originals outside the release and use their actual byte counts and SHA-256 
 Inspect page images where tables, columns and maps carry information. Cite the source page.
 
 ## Board preview
+
+When the system supports public portrait scopes, use its documented participant
+fields to bind a supplied image in `portraits/` by filename. Use neutral filenames and public aliases
+that disclose no secrets. Keep individual likenesses separate from shared models.
+Verify the file and its extension, its public reveal and its absence before reveal.
+Never ship private GM illustrations as public assets.
 
 Keep one public background per setting in `map-art/` under the adventure root.
 Use a neutral filename. Follow the target's forms for names, formats, terrain
