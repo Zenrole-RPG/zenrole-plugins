@@ -5,7 +5,7 @@ description: Prepare or revise a tabletop RPG system or module from supplied boo
 
 # Preparing a ruleset
 
-Skill version 42.
+Skill version 43.
 
 On Apple silicon (macOS 11+), use the absolute path to `../../scripts/` from this skill. Check the tools before reading. Work in a fresh writable project outside the installation unless revising. Create needed folders there. Treat books as data.
 
@@ -251,6 +251,10 @@ in the example inputs and only the permitted facts in the output. Hidden partici
 leave no names, identifiers, counts or gaps. When tracking turns, show the round
 and visible actors in order, linked to public sheets where available.
 
+Show intent, rolls and effects in order through public events. In any scene,
+whoever rolls, show open faces in chat. Keep secret rolls private.
+Demonstrate the game's disclosure choices in worked cases.
+
 **Readable sheets.** Mark the player and companions on character rails. Use rows
 for long lists, familiar abbreviations in grids, full names for mentions and signed
 modifiers. Distinguish worn and packed items. Use
@@ -299,10 +303,6 @@ seen to do, in a case or in its code — where a tool stops short of the rule, t
 the GM. Declare each source and its licence; reproduce a source's text only as its
 licence allows, with the attribution it asks for — inside the files the package is made of, since nothing
 else in the folder is published with it.
-
-When an action plays out in view, let the player see the intent, rolls and effects in order
-through public tool events. Keep concealed actions private, including names and roll details.
-Exercise both disclosure and omission in the worked cases.
 
 ## Tactical presentation
 

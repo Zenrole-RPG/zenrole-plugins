@@ -5,7 +5,7 @@ description: Independently review a prepared RPG ruleset or module against the b
 
 # Audit a ruleset
 
-Skill version 14.
+Skill version 15.
 
 Distinguish delivery size (including art), definition input, read fuel, catalogue
 and sheet bytes, interpreter memory and action limits. Record the failing stage
@@ -31,6 +31,7 @@ supplied build scripts without inspection and authorization. No publication or l
 Start from the user's edition, scope, sources and house rules. Before reading the author's
 tests or coverage claims, choose examples that could disprove fidelity. Record page references,
 starting state, choices, rolls and expected effects, including what a player should never see.
+For rolls, predict which faces the player should see, if any.
 Include a rule outside the book's worked examples. Distinguish conflicting passages from errors.
 When sources are missing, limit the verdict to what can actually be checked.
 
@@ -75,6 +76,8 @@ Predict the outcome before running it. Use an equivalent unseen case for other r
   including units and notes. Report the sample size and any unreadable material.
 - Exercise new cases through the supported interface in a disposable copy. Check an interacting
   option or transition when relevant. Inspect actual events and widget examples for disclosure.
+  Compare the predicted faces with both `expect.events` and the actual public events.
+  Look for missing faces as well as leaks.
   For tactical play test a crowded formation with arrivals. Check the GM can
   distinguish each turn, see reactions and track all pieces within text and
   work limits. Check the public map and roster for leaks.
