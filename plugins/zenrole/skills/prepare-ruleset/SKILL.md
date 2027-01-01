@@ -5,7 +5,7 @@ description: Prepare or revise a tabletop RPG system or module from supplied boo
 
 # Preparing a ruleset
 
-Skill version 44.
+Skill version 46.
 
 On Apple silicon (macOS 11+), resolve `../../scripts/` absolutely and check the tools first.
 Start outside the installation in a fresh writable project unless revising.
@@ -325,6 +325,9 @@ When people or creatures have visible profiles, support optional public
 `profile.portrait` scopes from the widget contract, on roster rows or independent
 pieces. Use a durable alias for an individual and an explicit model for shared
 appearance. A public sheet already eligible for a portrait owns its identity.
+Suggest a shared look across variants. Let the GM accept, replace or omit it
+on disclosure. Let the GM supply public names independently of private identifiers.
+Test disguise, repeat disclosure and missing art.
 Never reuse an alias on respawn or expose private keys, hidden types or disguises.
 Document how an adventure can supply a neutral `art` filename. Prove visibility,
 withdrawal and distinct individuals of one model with public examples.

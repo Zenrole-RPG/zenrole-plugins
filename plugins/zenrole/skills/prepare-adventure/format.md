@@ -158,7 +158,10 @@ When the system supports public portrait scopes, use its documented participant
 fields to bind a supplied image in `portraits/` by filename. Use neutral filenames and public aliases
 that disclose no secrets. Keep individual likenesses separate from shared models.
 Verify the file and its extension, its public reveal and its absence before reveal.
-Never ship private GM illustrations as public assets.
+Reuse the system or module's suggested looks where appropriate. Supply exceptions
+for distinct appearances. Leave the GM free to withhold the suggestion on disclosure.
+Identify any secrets a public name or image could spoil. Check a disguise
+and an improvised encounter. Never ship private GM illustrations as public assets.
 
 Keep one public background per setting in `map-art/` under the adventure root.
 Use a neutral filename. Follow the target's forms for names, formats, terrain
@@ -197,6 +200,11 @@ Run the ruleset checks too. Never claim alignment without seeing it.
 In `presentation/presentation.yaml` give the facts once. Use `length: one_shot` for a standalone
 case or `length: campaign` for a longer story. Set `prepared_character` to true or false. Give
 `starting_level` as a positive integer only when the game starts at a particular level.
+
+Declare the genres that describe play, primary first, without duplicates, for example
+`genres: [fantasy, investigation]`. Choose from fantasy, investigation, horror, science_fiction, cyberpunk, adventure, mystery, historical, western, post_apocalyptic, thriller, comedy.
+Older presentations may omit genres. Leave editorial recommendation to the official catalogue.
+Mention relevant tone and content warnings in the public synopsis without spoilers.
 
 Write `presentation/en.yaml` and `presentation/pt-BR.yaml`, one natural rendition per language.
 Use the following plain text fields in each file.
