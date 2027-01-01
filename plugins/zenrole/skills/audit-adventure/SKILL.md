@@ -5,7 +5,7 @@ description: Independently audit a prepared Zenrole adventure against its source
 
 # Audit an adventure
 
-Skill version 6.
+Skill version 7.
 
 Distinguish delivery size (including art), definition input, read fuel, catalogue
 and sheet bytes, interpreter memory and action limits. Record the failing stage
@@ -134,6 +134,12 @@ copy with the same kit using `adventure pack <folder> <new.zenrole>`. Compare th
 two files byte for byte. Investigate differences before attributing findings to
 the delivery. A matching adventure digest alone leaves the presentation and cover
 unproven.
+
+Check optional portraits in the packed delivery. Verify the files against
+their declarations and exercise the intended module order and adventure
+overrides. Check one shared appearance and one individual where available,
+including the public reveal and a withheld identity. Report which images
+you inspected visually and which checks covered only data.
 
 ## Report and recheck
 

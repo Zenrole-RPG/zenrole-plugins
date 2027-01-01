@@ -155,7 +155,17 @@ Inspect page images where tables, columns and maps carry information. Cite the s
 ## Board preview
 
 When the system supports public portrait scopes, use its documented participant
-fields to bind a supplied image in `portraits/` by filename. Use neutral filenames and public aliases
+fields to bind an individual or shared appearance by key or adventure filename.
+For example, put `watch.webp` directly in `portraits/` and write
+`portraits: {town.guard: watch.webp}` at the top level of manifest.yaml.
+Reserve image filenames for literal adventure files. Use a separate key without an image extension.
+This mapping overrides a system or module key for this adventure. A shared
+subject `shared:town.guard` uses the key by default. Give a distinct NPC an
+individual identity even when reusing the same file. Tell the GM the prepared
+key alongside the person's description so it can be given as `portrait` on a
+public person discovery. Keep it private until the likeness can be revealed.
+Only include images you can distribute. Check the packed .zenrole against
+128 MiB overall and 32 MiB excluding map and portrait payloads. Use neutral filenames and public aliases
 that disclose no secrets. Keep individual likenesses separate from shared models.
 Verify the file and its extension, its public reveal and its absence before reveal.
 Reuse the system or module's suggested looks where appropriate. Supply exceptions

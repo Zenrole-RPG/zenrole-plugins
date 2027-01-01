@@ -5,7 +5,7 @@ description: Independently review a prepared RPG ruleset or module against the b
 
 # Audit a ruleset
 
-Skill version 15.
+Skill version 16.
 
 Distinguish delivery size (including art), definition input, read fuel, catalogue
 and sheet bytes, interpreter memory and action limits. Record the failing stage
@@ -90,6 +90,12 @@ Predict the outcome before running it. Use an equivalent unseen case for other r
 - Follow AUTHORING.md in a disposable copy without prior scratch. Verify the documented rebuild
   or direct edit, revalidation and the effect of one change. Check that the release contains
   only deliverables and can be used independently. State any missing prerequisites.
+
+Check optional portraits in the packed delivery. Verify the files against
+their declarations and exercise the intended module order and adventure
+overrides. Check one shared appearance and one individual where available,
+including the public reveal and a withheld identity. Report which images
+you inspected visually and which checks covered only data.
 
 ## Verdict
 

@@ -5,7 +5,7 @@ description: Prepare or revise a tabletop RPG system or module from supplied boo
 
 # Preparing a ruleset
 
-Skill version 46.
+Skill version 47.
 
 On Apple silicon (macOS 11+), resolve `../../scripts/` absolutely and check the tools first.
 Start outside the installation in a fresh writable project unless revising.
@@ -139,15 +139,12 @@ what its summary and description say.
 
 ## What makes a package good
 
-**The source is the reference.** Carry what it says — procedures, numbers, conditions, exceptions — and
-derive nothing it does not say. That holds for what you condense as for what you copy: the GM rules
-from a brief or an overview without opening the detail, so such a text may leave a case out and say where
-it is, but a ruling made from it alone has to be the source's — a condition that changes what happens in
-the case it tells stays in the telling. Three things are not the same, and the report tells them apart: a
-direction you were given, which comes first where it differs from the source, and which the brief says the
-table plays by; a passage that is unclear or contradicts another, where you take the reading the rest of
-the source supports best and say which you took; and a matter the source does not rule on, where the package has no rule — leave it to the GM and say
-so.
+**The source is the reference.** Preserve procedures, numbers, conditions and exceptions.
+A brief or overview may refer a case elsewhere. Every ruling it supports alone
+must agree with the source. Report these distinctions:
+- Explicit directions take precedence. State departures in the brief.
+- For ambiguous or conflicting passages, explain the reading best supported by the rest of the source.
+- Where the source is silent, leave the ruling to the GM and say so.
 
 ## Campaign rules
 
@@ -290,20 +287,14 @@ Check the opening against the actual sheets and public views in supported modes.
 anything you could not verify. Keep test names, expected results and private information
 out of player-facing text.
 
-**The cases are the evidence.** A package that passes its own cases agrees with itself, so what a case
-expects has to come from the source and not from what your code gave: its worked examples wherever it has
-them, the rule's text otherwise, at the rule's edges as well as its middle. Say for each where its
-expectation comes from. Read `ruleset cases <folder>` for actual results. For a successful tool
-call, `ruleset check <folder>` compares the text shown to the GM only when the case supplies `expect.text`.
-Use this for wording that affects the next decision, such as what was spent or remains hidden.
-Refusal reasons are compared exactly.
+**Cases.** Cite a worked example or rule for each expected result, including edge cases.
+Read actual results with `ruleset cases <folder>`. For successful calls,
+`ruleset check <folder>` checks GM wording only with `expect.text`. Supply it
+when wording affects decisions, spending or secrecy. Refusal reasons match exactly.
 
-**Say what the package is.** A package of part of a game says so in its brief, so that the GM does not
-believe it has rules it has not; and what any text of the package says a tool does is what the tool was
-seen to do, in a case or in its code — where a tool stops short of the rule, the text says what is left to
-the GM. Declare each source and its licence; reproduce a source's text only as its
-licence allows, with the attribution it asks for — inside the files the package is made of, since nothing
-else in the folder is published with it.
+**Scope.** State partial coverage in the brief. Describe only tool behavior verified
+in cases or code. Explain what remains for the GM. Include each source, licence
+and required attribution in shipped files. Reproduce only what the licence permits.
 
 ## Tactical presentation
 
@@ -321,16 +312,18 @@ Report images actually seen separately from data checks and unverified behavior.
 
 ### Participant portraits
 
-When people or creatures have visible profiles, support optional public
-`profile.portrait` scopes from the widget contract, on roster rows or independent
-pieces. Use a durable alias for an individual and an explicit model for shared
-appearance. A public sheet already eligible for a portrait owns its identity.
-Suggest a shared look across variants. Let the GM accept, replace or omit it
-on disclosure. Let the GM supply public names independently of private identifiers.
-Test disguise, repeat disclosure and missing art.
-Never reuse an alias on respawn or expose private keys, hidden types or disguises.
-Document how an adventure can supply a neutral `art` filename. Prove visibility,
-withdrawal and distinct individuals of one model with public examples.
+Support `profile.portrait` on public rows and pieces. Prefer linked public sheets.
+Give each individual a durable alias, never reused on respawn. Share looks across
+variants. Let the GM choose public names and accept, change or omit art on disclosure.
+Keep private keys, hidden types and disguises secret. Test disguise, redisclosure,
+missing art, withdrawal and distinct individuals sharing a look in public examples.
+
+For original art follow `ruleset documentation` on `portraits/`, file hashes,
+neutral keys, `WidgetSubject.portrait`, scope `art` and shared defaults.
+Document keys beside private definitions for the GM. Check module order with
+explicit `replace: true` and adventure overrides. The 128 MiB delivery includes
+base64 images. The 2 MiB module and 32 MiB system limits exclude those payloads.
+Retain source and catalog limits.
 
 ## Evidence for a handoff
 
