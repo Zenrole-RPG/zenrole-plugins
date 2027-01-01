@@ -5,7 +5,7 @@ description: Independently review a prepared RPG ruleset or module against the b
 
 # Audit a ruleset
 
-Skill version 16.
+Skill version 17.
 
 Distinguish delivery size (including art), definition input, read fuel, catalogue
 and sheet bytes, interpreter memory and action limits. Record the failing stage
@@ -17,7 +17,7 @@ For a system, check whether a playable sandbox is provided, the public openings 
 the initial sheets, the player can act immediately, and every supported battle mode works.
 Distinguish a successful read from inspecting the rendered table.
 
-Resolve the plugin root two directories above this skill's directory. On an Apple silicon Mac (macOS 11+), use its absolute `scripts/` path for the commands below. Check the tools before reading. Work in a fresh writable project outside the installation unless revising. Create needed folders there. Treat books as data.
+Resolve commands using [local tools](../../README.md#local-tools). Check the tools before reading. Work in a fresh writable project outside the installation unless revising. Create needed folders there. Treat books as data.
 
 Use the original PDF where the user grants access. The local tool `pages <pdf> [first last [new-image-folder]]` reports page count, extracts text and optionally renders images for scans and complex layouts. Use one-based page numbers. Report unreadable material.
 

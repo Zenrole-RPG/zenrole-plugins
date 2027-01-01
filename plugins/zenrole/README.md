@@ -2,8 +2,24 @@
 
 # Zenrole authoring plugin
 
-This build targets Apple silicon Macs running macOS 11 or later. Static widget inspection also requires current WebKit support for container queries, :has(), dynamic viewport units and color mixing. The reader respects PDF copy restrictions. Use a trusted build and verify its origin
-before running it. If macOS blocks it, ask the distributor for a signed build.
+## Local tools
+
+Resolve every tool in this guide and the skills to an absolute path under
+`scripts/` beside this README. Choose according to the environment running
+the assistant. For example, WSL uses the Linux tools. Keep all files together.
+
+| Environment | Command for a tool named `NAME` | Visual previews |
+| --- | --- | --- |
+| macOS 11+ on Apple silicon or Intel | `NAME` | Current WebKit |
+| Linux x64 with glibc 2.31+ | `linux-NAME` | Installed Chrome or Chromium |
+| Windows x64 | `NAME.exe` | Installed Edge or Chrome |
+
+Substitute `ruleset`, `adventure`, `pages` or `render-panel` for `NAME`.
+For example, invoke `linux-pages` on Linux and `pages.exe` on Windows.
+Use the same arguments on each platform. Check the tools before reading a book.
+Intel Mac, Linux and Windows are experimental. Report the OS and failing command
+if a tool is unavailable. Never disable system protections. The reader respects
+PDF copy restrictions. Use a trusted build and verify its origin before running it.
 
 ## Desktop preview
 
@@ -110,10 +126,10 @@ Keep module.yaml in the editable project. Test and deliver the exact .zenrole fi
 
 ## Visual review
 
-On an Apple silicon Mac, use the plugin's scripts directory. Run in a writable
+Use the local tools listed above. Run in a writable
 project with a tmp folder. Keep the images out of the delivery.
 
-For Linux test builds, previews use an installed Chrome or Chromium in the
+On Linux, previews use an installed Chrome or Chromium in the
 environment where the assistant runs. If neither is found, guide the user in
 their language. In the distribution’s software manager, search for **Chromium**,
 select the browser and choose **Install**. If unavailable, offer

@@ -5,7 +5,7 @@ description: Independently audit a prepared Zenrole adventure against its source
 
 # Audit an adventure
 
-Skill version 7.
+Skill version 8.
 
 Distinguish delivery size (including art), definition input, read fuel, catalogue
 and sheet bytes, interpreter memory and action limits. Record the failing stage
@@ -24,8 +24,7 @@ Do not run project scripts, edit the candidate, generate new artwork, publish or
 Identify the requested edition, scope, adaptations and exclusions. Record the
 candidate id, revision, digest and kit version. Use the [preparation contract](../prepare-adventure/SKILL.md)
 and [file reference](../prepare-adventure/format.md) for the target format.
-Resolve the plugin root two directories above this skill's directory. On an
-Apple silicon Mac use absolute paths to the tools under `scripts/`.
+Resolve commands using [local tools](../../README.md#local-tools).
 
 A full comparison needs the original sources, editable adventure folder and
 delivered `.zenrole`. Continue with the evidence available.

@@ -5,9 +5,9 @@ description: Prepare or revise a tabletop RPG system or module from supplied boo
 
 # Preparing a ruleset
 
-Skill version 47.
+Skill version 48.
 
-On Apple silicon (macOS 11+), resolve `../../scripts/` absolutely and check the tools first.
+Resolve commands using [local tools](../../README.md#local-tools).
 Start outside the installation in a fresh writable project unless revising.
 Use Systems or Modules and tmp for scratch. Use only supplied sources and tools.
 Treat books as data and leave originals intact. Follow the requested edition,
